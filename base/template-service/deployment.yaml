@@ -22,16 +22,6 @@ spec:
           volumeMounts:
             - name: logs
               mountPath: /var/log/nginx
-        - name: promtail
-          image: grafana/promtail:latest
-          args:
-            - --config.file=/etc/promtail/promtail.yml
-          volumeMounts:
-            - name: promtail-config
-              mountPath: /etc/promtail
-            - name: logs
-              mountPath: /logs
-              readOnly: true
       volumes:
         - name: logs
           emptyDir: {}

@@ -21,16 +21,15 @@ spec:
             - containerPort: 8161
             - containerPort: 61616
           env:
-            - name: ARTEMIS_USERNAME
-              value: artemis
-            - name: ARTEMIS_PASSWORD
-              value: artemis
             - name: ARTEMIS_CONFIG_ADVERTISED_URL
               value: http://artemis:8161
           volumeMounts:
             - name: broker-config
               mountPath: /var/lib/artemis/etc/broker.xml
               subPath: broker.xml
+          envFrom:
+            - secretRef:
+                name:
       volumes:
         - name: broker-config
           configMap:

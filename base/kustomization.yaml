@@ -17,15 +17,14 @@ resources:
   - artemis/configmap.yaml
   - artemis/deployment.yaml
   - artemis/service.yaml
-  - template-service/promtail-configmap.yaml
-  - template-service/deployment.yaml
-  - template-service/service.yaml
-  - integration-demo/deployment.yaml
-  - integration-demo/service.yaml
   - kafka-ui/deployment.yaml
   - kafka-ui/service.yaml
   - grafana/dashboards-configmap.yaml
   - artemis/exporter-configmap.yaml
+  - template-service/configmap.yaml
+  - template-service/deployment.yaml
+  - template-service/secret.yaml
+  - template-service/service.yaml
 
 configMapGenerator:
   - name: grafana-dashboards
